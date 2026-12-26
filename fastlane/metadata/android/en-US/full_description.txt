@@ -1,0 +1,29 @@
+Health Bridge writes health data from your Pebble watchapps and your automations to Health Connect. From there, Google Health and other apps can use it.
+
+<b>What it is for</b>
+• Log a drink on your Pebble with AquaCave and see it in Google Health.
+• Send your weight, blood pressure or any other value from Tasker, MacroDroid or Home Assistant.
+• Build your own watchapp or automation: the protocol and the watch library are open source.
+
+<b>How it works</b>
+• Pebble watchapps send entries through the Pebble app. Entries made without the phone nearby are kept on the watch and arrive later with their original time.
+• Automations send a simple broadcast intent with a key that you create in the app.
+• Health Bridge writes each entry to Health Connect. Repeated deliveries are recognised, and an amount that is taken back shrinks or removes the record.
+
+<b>Supported data</b>
+Water, caffeine, food energy, weight, height, body fat, body temperature, blood glucose, blood pressure, heart rate, resting heart rate, heart rate variability, oxygen saturation, respiratory rate, VO2 max, steps, distance, floors, elevation, active and total calories, wheelchair pushes, sleep and exercise.
+
+<b>Private by design</b>
+• Health Bridge has no internet permission. It sends nothing to the developer or anyone else.
+• It only writes to Health Connect and never reads from it.
+• It asks for a Health Connect permission only when a source sends that kind of data.
+• Every watchapp and every automation needs your approval before it can write.
+
+<b>Requirements</b>
+Android 9 or later and Health Connect (built into Android 14 and later). Pebble watchapps also need the Pebble app.
+
+Available in English, German, French, Spanish, Italian, Portuguese, Simplified and Traditional Chinese.
+
+Health Bridge is not a medical device and does not give medical advice.
+
+Open source: github.com/semagess/pebble-health-bridge

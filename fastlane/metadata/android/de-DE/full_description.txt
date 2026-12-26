@@ -1,0 +1,29 @@
+Health Bridge schreibt Gesundheitsdaten von deinen Pebble-Watchapps und deinen Automationen in Health Connect. Von dort können Google Health und andere Apps sie nutzen.
+
+<b>Wofür sie gedacht ist</b>
+• Ein Getränk mit AquaCave auf der Pebble eintragen und in Google Health sehen.
+• Gewicht, Blutdruck oder andere Werte aus Tasker, MacroDroid oder Home Assistant senden.
+• Eigene Watchapps oder Automationen bauen: Protokoll und Uhr-Bibliothek sind Open Source.
+
+<b>So funktioniert es</b>
+• Pebble-Watchapps senden Einträge über die Pebble-App. Einträge ohne Handy in der Nähe bleiben auf der Uhr und kommen später mit ihrer ursprünglichen Uhrzeit an.
+• Automationen senden einen einfachen Broadcast-Intent mit einem Schlüssel, den du in der App erstellst.
+• Health Bridge schreibt jeden Eintrag in Health Connect. Doppelte Zustellungen werden erkannt, und eine zurückgenommene Menge verkleinert oder entfernt den Eintrag.
+
+<b>Unterstützte Daten</b>
+Wasser, Koffein, Nahrungsenergie, Gewicht, Größe, Körperfett, Körpertemperatur, Blutzucker, Blutdruck, Herzfrequenz, Ruhepuls, Herzfrequenzvariabilität, Sauerstoffsättigung, Atemfrequenz, VO2max, Schritte, Strecke, Stockwerke, Höhenmeter, aktive und gesamte Kalorien, Rollstuhlschübe, Schlaf und Training.
+
+<b>Datenschutz von Anfang an</b>
+• Health Bridge hat keine Internetberechtigung. Sie sendet nichts an den Entwickler oder an andere.
+• Sie schreibt nur in Health Connect und liest nie daraus.
+• Eine Health-Connect-Berechtigung wird erst angefragt, wenn eine Quelle diese Art von Daten sendet.
+• Jede Watchapp und jede Automation braucht deine Freigabe, bevor sie schreiben darf.
+
+<b>Voraussetzungen</b>
+Android 9 oder neuer und Health Connect (ab Android 14 eingebaut). Pebble-Watchapps brauchen außerdem die Pebble-App.
+
+Verfügbar auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch sowie in vereinfachtem und traditionellem Chinesisch.
+
+Health Bridge ist kein Medizinprodukt und gibt keine medizinischen Ratschläge.
+
+Open Source: github.com/semagess/pebble-health-bridge

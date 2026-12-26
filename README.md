@@ -157,7 +157,11 @@ keytool -genkeypair -v -keystore release.jks -alias bridge -keyalg RSA -keysize 
 base64 -w0 release.jks
 ```
 
-Add these repository secrets under **Settings** → **Secrets and variables** → **Actions**: `SIGNING_KEYSTORE_BASE64` (the output above), `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` (`bridge`) and `SIGNING_KEY_PASSWORD`. Then raise `versionCode` and `versionName` in `app/build.gradle.kts` and push a tag such as `v1.0.0`, or create the release with that tag on GitHub. The APK is attached to the release a few minutes later. Builds without the secrets are signed with a throwaway key and have to be uninstalled before the next one.
+Add these repository secrets under **Settings** → **Secrets and variables** → **Actions**: `SIGNING_KEYSTORE_BASE64` (the output above), `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` (`bridge`) and `SIGNING_KEY_PASSWORD`. Then raise `versionCode` and `versionName` in `app/build.gradle.kts` and push a tag such as `v1.0.0`, or create the release with that tag on GitHub. The APK and `health-bridge-play.aab`, the version for Google Play, are attached to the release a few minutes later. The Google Play version has no donation link, because Google Play only allows donations through its own billing. Store texts and graphics are in `fastlane/metadata/android`, the privacy policy is [PRIVACY.md](PRIVACY.md). Builds without the secrets are signed with a throwaway key and have to be uninstalled before the next one.
+
+## Support
+
+Health Bridge is free and has no ads. If it helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/gessm).
 
 ## License
 
