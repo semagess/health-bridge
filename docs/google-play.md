@@ -7,7 +7,7 @@ Alles, was die Play Console abfragt, mit fertigen Antworten. Die Store-Texte und
 - **Entwicklerkonto:** einmalig 25 USD. Neue *private* Konten (nach dem 13.11.2023 angelegt) müssen vor der Freigabe **einen geschlossenen Test mit mindestens 12 Testern über 14 Tage am Stück** machen. Interne und offene Tests zählen dafür nicht.
 - **App-Datei:** `health-bridge-play.aab` aus dem GitHub-Release (ab v2.0.0). Sie ist mit deinem Release-Schlüssel signiert und enthält keinen Ko-fi-Link.
 - **App-Signatur:** In der Play Console bei *App-Signatur durch Google Play* die Option **„Eigenen Schlüssel verwenden“** wählen und deinen vorhandenen Release-Schlüssel hochladen (die Console zeigt dafür eine Anleitung mit dem PEPK-Tool). Dann haben die GitHub-APK und die Play-Version dieselbe Signatur und Nutzer können zwischen beiden wechseln, ohne neu zu installieren. Wählst du „von Google erstellen“, geht das nicht.
-- **Datenschutzerklärung (URL):** `https://github.com/semagess/pebble-health-bridge/blob/main/PRIVACY.md` (nach der Umbenennung `…/health-bridge/blob/main/PRIVACY.md`).
+- **Datenschutzerklärung (URL):** `https://github.com/semagess/health-bridge/blob/main/PRIVACY.md`.
 
 ## 2. Store-Eintrag
 
@@ -21,7 +21,7 @@ Alles, was die Play Console abfragt, mit fertigen Antworten. Die Store-Texte und
 | Vorstellungsgrafik 1024 × 500 | `images/featureGraphic.png` |
 | Screenshots Smartphone | aus dem CI-Lauf, Artefakt `screenshots` (mindestens 2) |
 | E-Mail-Adresse | deine Kontaktadresse (Pflicht, wird öffentlich angezeigt) |
-| Website | https://github.com/semagess/pebble-health-bridge |
+| Website | https://github.com/semagess/health-bridge |
 
 Kein Ko-fi-Link im Play-Eintrag: Google erlaubt Spendenlinks an Entwickler nur über Google-Play-Abrechnung.
 

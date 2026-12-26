@@ -21,7 +21,7 @@ First supported watchapp: [AquaCave](https://apps.repebble.com/5154b0840c7747f7a
 
 Requires Android 9 or later and Health Connect (built into Android 14 and later). Pebble watchapps also need a current version of the [Pebble app](https://github.com/coredevices/mobileapp).
 
-1. Download the APK from [Releases](https://github.com/semagess/pebble-health-bridge/releases) and install it.
+1. Download the APK from [Releases](https://github.com/semagess/health-bridge/releases) and install it.
 2. Open Health Bridge and allow writing to Health Connect.
 3. Log something in a supported watchapp. If the Pebble app asks whether the watchapp may use the bridge, allow it. Then open Health Bridge again and allow the watchapp.
 4. In the Google Health app, open **Connections**, then **Partner apps**, set up the sync with Health Connect and select the data types.
@@ -70,7 +70,7 @@ Entries appear in Health Bridge under *Recent entries*. If one is not accepted, 
 ```json
 "companionApp": {
   "android": {
-    "url": "https://github.com/semagess/pebble-health-bridge/releases",
+    "url": "https://github.com/semagess/health-bridge/releases",
     "required": false,
     "apps": [{ "package": "de.gessm.healthbridge" }]
   }

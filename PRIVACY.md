@@ -35,7 +35,7 @@ The app is not directed at children.
 
 ## Contact
 
-Questions about privacy: [open an issue on GitHub](https://github.com/semagess/pebble-health-bridge/issues) or write to the e-mail address shown in the Google Play listing.
+Questions about privacy: [open an issue on GitHub](https://github.com/semagess/health-bridge/issues) or write to the e-mail address shown in the Google Play listing.
 
 ---
 
@@ -74,4 +74,4 @@ Die App richtet sich nicht an Kinder.
 
 ## Kontakt
 
-Fragen zum Datenschutz: [Issue auf GitHub eröffnen](https://github.com/semagess/pebble-health-bridge/issues) oder an die E-Mail-Adresse aus dem Google-Play-Eintrag schreiben.
+Fragen zum Datenschutz: [Issue auf GitHub eröffnen](https://github.com/semagess/health-bridge/issues) oder an die E-Mail-Adresse aus dem Google-Play-Eintrag schreiben.

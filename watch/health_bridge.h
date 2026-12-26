@@ -1,5 +1,5 @@
 // Health Bridge, watch side. Copy health_bridge.h and health_bridge.c into src/c/.
-// https://github.com/semagess/pebble-health-bridge
+// https://github.com/semagess/health-bridge
 // SPDX-License-Identifier: MIT
 #pragma once
 #include <pebble.h>

@@ -26,4 +26,4 @@ Verfügbar auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugies
 
 Health Bridge ist kein Medizinprodukt und gibt keine medizinischen Ratschläge.
 
-Open Source: github.com/semagess/pebble-health-bridge
+Open Source: github.com/semagess/health-bridge
