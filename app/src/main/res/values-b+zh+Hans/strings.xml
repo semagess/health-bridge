@@ -79,4 +79,7 @@
     <string name="automation_help">在 Tasker 或 MacroDroid 中发送广播 Intent：\n操作：de.gessm.healthbridge.ADD\n软件包：de.gessm.healthbridge\nExtras：key、type（例如 hydration）和 value（例如 250）。\n所有数据类型见 GitHub 上的 README。</string>
     <string name="done">完成</string>
     <string name="key_copied">已复制密钥</string>
+    <string name="support_title">支持</string>
+    <string name="support_text">Health Bridge 免费且无广告。如果它对你有帮助，可以请我喝杯咖啡。</string>
+    <string name="support_button">在 Ko-fi 上支持</string>
 </resources>

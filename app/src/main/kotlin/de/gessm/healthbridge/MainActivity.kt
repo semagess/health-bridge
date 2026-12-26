@@ -130,6 +130,9 @@ class MainActivity : ComponentActivity(), BridgeActions {
         Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.apps.healthdata")),
     )
 
+    /** Opens the browser. The app itself still has no internet permission. */
+    override fun openSupport() = open(Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.DONATE_URL)))
+
     private fun open(intent: Intent) {
         try {
             startActivity(intent)

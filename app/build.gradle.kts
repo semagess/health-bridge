@@ -6,6 +6,10 @@ plugins {
 // Release signing is optional: without these variables the release build uses the debug key.
 val signingStore: String? = System.getenv("SIGNING_STORE_FILE")
 
+// "./gradlew bundleRelease -Pstore=play" builds the Google Play version. Google Play only allows
+// donations through its own billing, so that version has no Ko-fi link.
+val forPlay = providers.gradleProperty("store").orNull == "play"
+
 android {
     namespace = "de.gessm.healthbridge"
     compileSdk {
@@ -22,6 +26,7 @@ android {
         versionCode = 3
         versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "DONATE_URL", if (forPlay) "\"\"" else "\"https://ko-fi.com/gessm\"")
     }
 
     signingConfigs {
@@ -47,6 +52,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

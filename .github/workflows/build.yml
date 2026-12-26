@@ -45,10 +45,26 @@ jobs:
 
       # The file name stays: store listings link to releases/latest/download/pebble-health-bridge.apk
       - run: cp app/build/outputs/apk/release/app-release.apk pebble-health-bridge.apk
+
+      # Google Play wants an app bundle, built without the donation link.
+      - name: Build for Google Play
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          ./gradlew --stacktrace bundleRelease -Pstore=play
+          cp app/build/outputs/bundle/release/app-release.aab health-bridge-play.aab
+          if unzip -p health-bridge-play.aab 'base/dex/*' | grep -aq 'ko-fi.com'; then
+            echo "The Google Play version must not link to Ko-fi" && exit 1
+          fi
+          unzip -p pebble-health-bridge.apk '*.dex' | grep -aq 'ko-fi.com'
       - uses: actions/upload-artifact@v4
         with:
           name: pebble-health-bridge
-          path: pebble-health-bridge.apk
+          path: |
+            pebble-health-bridge.apk
+            health-bridge-play.aab
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -63,9 +79,9 @@ jobs:
       # The release exists already if the tag was made with "Draft a new release" on GitHub.
       - run: |
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" pebble-health-bridge.apk --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$GITHUB_REF_NAME" pebble-health-bridge.apk health-bridge-play.aab --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" pebble-health-bridge.apk --repo "$GITHUB_REPOSITORY" --generate-notes
+            gh release create "$GITHUB_REF_NAME" pebble-health-bridge.apk health-bridge-play.aab --repo "$GITHUB_REPOSITORY" --generate-notes
           fi
         env:
           GH_TOKEN: ${{ github.token }}
@@ -92,5 +108,14 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
+          profile: pixel_3
           disable-animations: true
-          script: bash .github/emulator-test.sh
+          script: |
+            bash .github/emulator-test.sh
+            bash .github/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/
+          if-no-files-found: ignore

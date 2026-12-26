@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import de.gessm.healthbridge.BuildConfig
 import de.gessm.healthbridge.R
 import de.gessm.healthbridge.core.AppState
 import de.gessm.healthbridge.core.Entry
@@ -75,6 +76,7 @@ interface BridgeActions {
     fun showKey(uuid: String)
     fun hideKey()
     fun copy(text: String)
+    fun openSupport()
 }
 
 /** An automation key that is being shown: name of the automation and its key. */
@@ -334,5 +336,10 @@ private fun Footer(actions: BridgeActions) {
         Text(stringResource(R.string.test_text), style = MaterialTheme.typography.bodyMedium)
         TextButton(onClick = { actions.sendTest(remove = false) }) { Text(stringResource(R.string.test_add)) }
         TextButton(onClick = { actions.sendTest(remove = true) }) { Text(stringResource(R.string.test_remove)) }
+        if (BuildConfig.DONATE_URL.isNotEmpty()) {
+            Text(stringResource(R.string.support_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.support_text), style = MaterialTheme.typography.bodyMedium)
+            TextButton(onClick = actions::openSupport) { Text(stringResource(R.string.support_button)) }
+        }
     }
 }

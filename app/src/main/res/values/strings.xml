@@ -79,4 +79,7 @@
     <string name="automation_help">In Tasker or MacroDroid, send a broadcast intent:\nAction: de.gessm.healthbridge.ADD\nPackage: de.gessm.healthbridge\nExtras: key, type (for example hydration) and value (for example 250).\nAll types are listed in the README on GitHub.</string>
     <string name="done">Done</string>
     <string name="key_copied">Key copied</string>
+    <string name="support_title">Support</string>
+    <string name="support_text">Health Bridge is free and has no ads. If it helps you, you can buy me a coffee.</string>
+    <string name="support_button">Support on Ko-fi</string>
 </resources>
