@@ -19,7 +19,7 @@ Alles, was die Play Console abfragt, mit fertigen Antworten. Die Store-Texte und
 | Vollständige Beschreibung | `full_description.txt` |
 | App-Symbol 512 × 512 | `images/icon.png` |
 | Vorstellungsgrafik 1024 × 500 | `images/featureGraphic.png` |
-| Screenshots Smartphone | aus dem CI-Lauf, Artefakt `screenshots` (mindestens 2) |
+| Screenshots Smartphone | `images/phoneScreenshots/` (hell und dunkel). Neue Aufnahmen legt jeder Build auf den Branch `screenshots`. |
 | E-Mail-Adresse | deine Kontaktadresse (Pflicht, wird öffentlich angezeigt) |
 | Website | https://github.com/semagess/health-bridge |
 
