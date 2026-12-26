@@ -1,23 +1,16 @@
 #!/usr/bin/env bash
 # Store screenshots of the main screen, light and dark, English and German.
-# Runs after the tests, which leave a simulated watchapp and a "Tasker" automation behind.
 set -uo pipefail
 P=de.gessm.healthbridge
 mkdir -p screenshots
+# Start from an empty app with a few believable entries.
+adb shell pm clear $P > /dev/null
 for perm in $(adb shell dumpsys package $P | grep -o 'android.permission.health.WRITE_[A-Z_]*' | sort -u); do
   adb shell pm grant $P "$perm" 2> /dev/null
 done
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2> /dev/null
-key=$(adb shell run-as $P sqlite3 databases/bridge.db "'select key from keys limit 1'" | tr -d '\r')
-now=$(adb shell date +%s | tr -d '\r')
-add() { # type value seconds-ago [extra args]
-  adb shell am broadcast -a $P.ADD -p $P --es key "$key" --es type "$1" --es value "$2" \
-    --es end "$((now - $3))" "${@:4}" > /dev/null
-}
-if [ -n "$key" ]; then
-  add hydration 250 9000; add hydration 330 6600; add hydration 200 4200
-  add hydration 500 1500; add weight 72400 8000; add resting_heart_rate 56 7000
-fi
+adb shell am instrument -w -e storeData 1 -e class de.gessm.healthbridge.StoreData \
+  de.gessm.healthbridge.test/androidx.test.runner.AndroidJUnitRunner
 sleep 8
 adb shell settings put global sysui_demo_allowed 1
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" > /dev/null; }
