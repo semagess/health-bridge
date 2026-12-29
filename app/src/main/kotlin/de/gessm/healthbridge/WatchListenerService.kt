@@ -18,7 +18,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -26,7 +25,9 @@ import java.util.UUID
 
 /** The Pebble app binds this service when a watchapp that names the bridge sends data. */
 class WatchListenerService : BasePebbleListenerService() {
-    override val coroutineScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    // The Pebble app unbinds right after each call. Work started here, such as sending entries
+    // back to the watch, has to outlive that, so the scope belongs to the process.
+    override val coroutineScope: CoroutineScope get() = processScope
 
     override suspend fun onDataLogReceived(
         watchappUUID: UUID,
@@ -77,11 +78,6 @@ class WatchListenerService : BasePebbleListenerService() {
         }
     }
 
-    override fun onDestroy() {
-        coroutineScope.cancel()
-        super.onDestroy()
-    }
-
     private fun ingest(app: UUID, watch: WatchIdentifier, data: ByteArray): ReceiveResult = try {
         val db = BridgeDb.get(this)
         val result = BridgeEngine(db).ingest(app.toString(), watch.value, data)
@@ -118,5 +114,9 @@ class WatchListenerService : BasePebbleListenerService() {
     } catch (e: Exception) {
         Log.w("HealthBridge", "Could not look up the watchapp name", e)
         null
+    }
+
+    private companion object {
+        val processScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     }
 }
