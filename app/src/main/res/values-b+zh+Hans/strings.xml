@@ -40,9 +40,9 @@
     <string name="test_app">测试记录</string>
     <string name="channel_approval">新的手表应用</string>
     <string name="approval_title">允许 %1$s 写入健康数据吗？</string>
-    <string name="approval_text">在您决定之前，记录会一直保留。</string>
+    <string name="approval_text">在你做出决定之前，条目会被保留。已允许的手表应用也可以显示你其他来源的条目。</string>
     <string name="privacy_title">隐私</string>
-    <string name="privacy_text">Health Bridge 接收您的 Pebble 手表应用和您创建的自动化所产生的记录，并将其写入 Health Connect。\n\n本应用只写入数据，不会从 Health Connect 读取数据。\n\n记录保存在此手机上。本应用没有联网权限，不会向开发者或其他任何人发送任何内容。只有当您在 Health Connect 中允许时，Google Health 等其他应用才能看到这些数据。\n\n您可以决定每个来源是否可以写入。卸载本应用会删除其自身存储的数据。已写入 Health Connect 的记录会一直保留，直到您在 Health Connect 中将其删除。</string>
+    <string name="privacy_text">Health Bridge 接收您的 Pebble 手表应用和您创建的自动化所产生的记录，并将其写入 Health Connect。\n\n本应用只写入数据，不会从 Health Connect 读取数据。\n\n记录保存在此手机上。本应用没有联网权限，不会向开发者或其他任何人发送任何内容。只有当您在 Health Connect 中允许时，Google Health 等其他应用才能看到这些数据。\n\n你允许的手表应用在打开时也可以接收你其他来源的条目，例如饮水记录应用会显示你通过 Home Assistant 记录的饮品。Health Connect 本身的数据绝不会被转发。\n\n您可以决定每个来源是否可以写入。卸载本应用会删除其自身存储的数据。已写入 Health Connect 的记录会一直保留，直到您在 Health Connect 中将其删除。</string>
     <string name="type_hydration">饮水</string>
     <string name="type_caffeine">咖啡因</string>
     <string name="type_energy_intake">摄入能量</string>

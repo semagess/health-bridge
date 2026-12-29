@@ -2,7 +2,7 @@
 
 *Deutsche Fassung unten.*
 
-Last updated: 26 December 2026
+Last updated: 29 December 2026
 
 Health Bridge is an Android app by Maxim Gess (GitHub: [semagess](https://github.com/semagess)). It takes health entries from Pebble watchapps and from automations that you set up, and writes them to Health Connect on your phone.
 
@@ -18,6 +18,7 @@ Health Bridge is an Android app by Maxim Gess (GitHub: [semagess](https://github
 - The app has **no internet permission**. It does not send any data to the developer or to anyone else. There are no ads, no analytics and no crash reporting.
 - Other apps, such as Google Health, only see the data if you allow them to in Health Connect. Their own privacy policies apply.
 - The app's storage is excluded from Android backups.
+- Watchapps that you allowed can also receive entries from your other sources while they are open, for example a water tracker shows drinks you logged with Home Assistant. Data from Health Connect itself is never passed on.
 
 ## Health Connect
 
@@ -41,7 +42,7 @@ Questions about privacy: [open an issue on GitHub](https://github.com/semagess/h
 
 # Datenschutzerklärung von Health Bridge
 
-Stand: 26. Dezember 2026
+Stand: 29. Dezember 2026
 
 Health Bridge ist eine Android-App von Maxim Gess (GitHub: [semagess](https://github.com/semagess)). Sie übernimmt Gesundheitseinträge von Pebble-Watchapps und von Automationen, die du einrichtest, und schreibt sie in Health Connect auf deinem Handy.
 
@@ -57,6 +58,7 @@ Health Bridge ist eine Android-App von Maxim Gess (GitHub: [semagess](https://gi
 - Die App hat **keine Internetberechtigung**. Sie sendet keine Daten an den Entwickler oder an andere. Es gibt keine Werbung, keine Analyse und keine Absturzberichte.
 - Andere Apps wie Google Health sehen die Daten nur, wenn du es ihnen in Health Connect erlaubst. Dafür gelten deren eigene Datenschutzerklärungen.
 - Der Speicher der App ist von Android-Sicherungen ausgenommen.
+- Watchapps, die du freigegeben hast, können, während sie geöffnet sind, auch Einträge deiner anderen Quellen empfangen. Ein Wassertracker zeigt so zum Beispiel Getränke, die du mit Home Assistant eingetragen hast. Daten aus Health Connect selbst werden nie weitergegeben.
 
 ## Health Connect
 

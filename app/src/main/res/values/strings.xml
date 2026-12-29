@@ -40,9 +40,9 @@
     <string name="test_app">Test entries</string>
     <string name="channel_approval">New watchapps</string>
     <string name="approval_title">Allow %1$s to write health data?</string>
-    <string name="approval_text">Entries are kept until you decide.</string>
+    <string name="approval_text">Entries are kept until you decide. Allowed watchapps can also show entries from your other sources.</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_text">Health Bridge takes entries from watchapps on your Pebble and from automations you set up, and writes them to Health Connect.\n\nIt only writes. It does not read data from Health Connect.\n\nEntries are stored on this phone. The app has no internet permission and sends nothing to the developer or anyone else. Other apps, such as Google Health, only see the data if you allow them to in Health Connect.\n\nYou decide for each source whether it may write. Uninstalling the app deletes its own storage. Entries already in Health Connect stay there until you delete them in Health Connect.</string>
+    <string name="privacy_text">Health Bridge takes entries from watchapps on your Pebble and from automations you set up, and writes them to Health Connect.\n\nIt only writes. It does not read data from Health Connect.\n\nEntries are stored on this phone. The app has no internet permission and sends nothing to the developer or anyone else. Other apps, such as Google Health, only see the data if you allow them to in Health Connect.\n\nWatchapps that you allowed can also receive entries from your other sources while they are open, for example a water tracker shows drinks you logged with Home Assistant. Entries from Health Connect itself are never passed on.\n\nYou decide for each source whether it may write. Uninstalling the app deletes its own storage. Entries already in Health Connect stay there until you delete them in Health Connect.</string>
     <string name="type_hydration">Water</string>
     <string name="type_caffeine">Caffeine</string>
     <string name="type_energy_intake">Energy eaten</string>

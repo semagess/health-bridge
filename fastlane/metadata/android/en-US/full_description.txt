@@ -8,6 +8,7 @@ Health Bridge writes health data from your Pebble watchapps and your automations
 <b>How it works</b>
 • Pebble watchapps send entries through the Pebble app. Entries made without the phone nearby are kept on the watch and arrive later with their original time.
 • Automations send a simple broadcast intent with a key that you create in the app.
+• Watchapps can also show entries of your other sources: AquaCave counts a drink you logged with Home Assistant.
 • Health Bridge writes each entry to Health Connect. Repeated deliveries are recognised, and an amount that is taken back shrinks or removes the record.
 
 <b>Supported data</b>

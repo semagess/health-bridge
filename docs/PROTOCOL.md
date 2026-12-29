@@ -28,6 +28,22 @@ The bridge recognises repeats by the content of the item together with the watch
 
 In both cases `package.json` has to name the bridge as `companionApp`, see the [README](../README.md).
 
+## Receiving entries of other sources
+
+A watchapp that the user allowed can receive the entries that reached the bridge from other allowed sources. Its own entries are never sent back. Entries older than 7 days are not sent. All values are byte arrays, numbers little endian.
+
+| Direction | Key | Value |
+|---|---|---|
+| watch → phone | `0x48425253` ("HBRS") | version `1` (1 byte), then the wanted type codes (2 bytes each, up to 16) |
+| phone → watch | `0x48425245` ("HBRE") | list id (4 bytes), then up to 10 items |
+| watch → phone | `0x48425241` ("HBRA") | list id and number of the last item received (4 bytes each) |
+
+1. When it opens, the watchapp sends HBRS. The bridge always answers with HBRE, with no items if there is nothing new. Without an answer within 5 seconds, the watchapp may send HBRS again.
+2. Items have the usual 24-byte layout. `nonce` and `counter` hold the item's number (low and high half). Numbers only grow, but not by one.
+3. The watchapp keeps the list id and the highest number it has handled, ignores items up to that number, and answers with HBRA. The bridge then sends the next items. Items that arrive while the watchapp is open come without being asked.
+4. A different list id means the bridge started a new list, for example after it was reinstalled. The watchapp then starts again at 0.
+5. `subtract` items take an amount back, as sent by their source.
+
 ## Rules
 
 - `subtract` works for amounts and counts (types 1 to 3 and 30 to 36). It reduces the newest entries of the same watchapp, type and local day. What is left over is dropped.

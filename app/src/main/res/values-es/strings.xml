@@ -40,9 +40,9 @@
     <string name="test_app">Entradas de prueba</string>
     <string name="channel_approval">Nuevas apps del reloj</string>
     <string name="approval_title">¿Permitir que %1$s escriba datos de salud?</string>
-    <string name="approval_text">Las entradas se conservan hasta que decidas.</string>
+    <string name="approval_text">Las entradas se guardan hasta que decidas. Las watchapps permitidas también pueden mostrar entradas de tus otras fuentes.</string>
     <string name="privacy_title">Privacidad</string>
-    <string name="privacy_text">Health Bridge recoge las entradas de las apps de tu Pebble y de las automatizaciones que crees, y las escribe en Health Connect.\n\nLa app solo escribe. No lee datos de Health Connect.\n\nLas entradas se guardan en este teléfono. La app no tiene permiso de acceso a internet y no envía nada al desarrollador ni a nadie más. Otras apps, como Google Health, solo ven los datos si lo permites en Health Connect.\n\nTú decides para cada fuente si puede escribir. Al desinstalar la app se borra su propio almacenamiento. Las entradas que ya están en Health Connect permanecen allí hasta que las elimines en Health Connect.</string>
+    <string name="privacy_text">Health Bridge recoge las entradas de las apps de tu Pebble y de las automatizaciones que crees, y las escribe en Health Connect.\n\nLa app solo escribe. No lee datos de Health Connect.\n\nLas entradas se guardan en este teléfono. La app no tiene permiso de acceso a internet y no envía nada al desarrollador ni a nadie más. Otras apps, como Google Health, solo ven los datos si lo permites en Health Connect.\n\nLas watchapps que hayas permitido también pueden recibir, mientras están abiertas, entradas de tus otras fuentes. Por ejemplo, un registro de agua muestra las bebidas que anotaste con Home Assistant. Los datos de Health Connect nunca se transmiten.\n\nTú decides para cada fuente si puede escribir. Al desinstalar la app se borra su propio almacenamiento. Las entradas que ya están en Health Connect permanecen allí hasta que las elimines en Health Connect.</string>
     <string name="type_hydration">Agua</string>
     <string name="type_caffeine">Cafeína</string>
     <string name="type_energy_intake">Energía ingerida</string>

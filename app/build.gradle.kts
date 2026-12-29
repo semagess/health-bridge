@@ -23,8 +23,8 @@ android {
         applicationId = "de.gessm.healthbridge"
         minSdk = 28
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.0.1"
+        versionCode = 5
+        versionName = "2.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DONATE_URL", if (forPlay) "\"\"" else "\"https://ko-fi.com/gessm\"")
     }

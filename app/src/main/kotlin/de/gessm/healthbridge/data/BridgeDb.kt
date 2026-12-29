@@ -11,6 +11,8 @@ import de.gessm.healthbridge.core.AppState
 import de.gessm.healthbridge.core.Entry
 import de.gessm.healthbridge.core.EntryState
 import de.gessm.healthbridge.core.EntryStore
+import de.gessm.healthbridge.core.Feed
+import de.gessm.healthbridge.core.FeedItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +24,7 @@ data class WatchappRow(val uuid: String, val name: String?, val state: AppState,
 
 /** Outbox between the watch and Health Connect. Data stays here until it has been written. */
 class BridgeDb private constructor(context: Context) :
-    SQLiteOpenHelper(context.applicationContext, "bridge.db", null, 2), EntryStore {
+    SQLiteOpenHelper(context.applicationContext, "bridge.db", null, 3), EntryStore {
 
     private val _changes = MutableStateFlow(0)
 
@@ -43,10 +45,31 @@ class BridgeDb private constructor(context: Context) :
         db.execSQL("CREATE INDEX entries_state ON entries (state)")
         db.execSQL("CREATE INDEX entries_time ON entries (app, type, end_sec)")
         createKeys(db)
+        createFeed(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) createKeys(db)
+        if (oldVersion < 3) createFeed(db)
+    }
+
+    /**
+     * Version 3: accepted entries as they arrived, for watchapps that want to receive entries of
+     * other sources. The list id changes when the list starts over, so watches start over too.
+     */
+    private fun createFeed(db: SQLiteDatabase) {
+        db.execSQL(
+            """CREATE TABLE feed (
+                number INTEGER PRIMARY KEY AUTOINCREMENT, app TEXT NOT NULL, type INTEGER NOT NULL,
+                subtract INTEGER NOT NULL, automatic INTEGER NOT NULL, end_sec INTEGER NOT NULL,
+                duration_sec INTEGER NOT NULL, value1 INTEGER NOT NULL, value2 INTEGER NOT NULL)""",
+        )
+        db.execSQL("CREATE TABLE subscriptions (app TEXT PRIMARY KEY, types TEXT NOT NULL, delivered INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        db.execSQL(
+            "INSERT INTO meta VALUES ('list', ?)",
+            arrayOf(java.security.SecureRandom().nextInt().toString()),
+        )
     }
 
     /** Version 2: one secret key per automation. */
@@ -151,10 +174,102 @@ class BridgeDb private constructor(context: Context) :
 
     // --- Entries -----------------------------------------------------------------------------
 
-    override fun insertIfNew(entry: Entry): Boolean =
-        writableDatabase.insertWithOnConflict(
+    override fun insertIfNew(entry: Entry): Boolean {
+        val isNew = writableDatabase.insertWithOnConflict(
             "entries", null, entry.toValues(), SQLiteDatabase.CONFLICT_IGNORE,
         ) != -1L
+        if (isNew && entry.error == null) {
+            writableDatabase.insert(
+                "feed", null,
+                ContentValues().apply {
+                    put("app", entry.appUuid)
+                    put("type", entry.typeCode)
+                    put("subtract", if (entry.subtract) 1 else 0)
+                    put("automatic", if (entry.automatic) 1 else 0)
+                    put("end_sec", entry.endSec)
+                    put("duration_sec", entry.durationSec)
+                    put("value1", entry.value1)
+                    put("value2", entry.value2)
+                },
+            )
+        }
+        return isNew
+    }
+
+    // --- Passing entries on to watchapps -----------------------------------------------------
+
+    val listId: Int
+        get() = readableDatabase.rawQuery("SELECT value FROM meta WHERE key = 'list'", null).use {
+            it.moveToFirst()
+            it.getString(0).toInt()
+        }
+
+    /** Keeps what was delivered before, so a watchapp that opens again only gets what is new. */
+    fun subscribe(app: String, types: Set<Int>) {
+        // No upsert: Android 9 has SQLite 3.22.
+        val list = types.sorted().joinToString(",")
+        transaction {
+            writableDatabase.execSQL("INSERT OR IGNORE INTO subscriptions VALUES (?, ?, 0)", arrayOf(app, list))
+            writableDatabase.execSQL("UPDATE subscriptions SET types = ? WHERE app = ?", arrayOf(list, app))
+        }
+    }
+
+    fun acknowledge(app: String, ack: Feed.Ack) {
+        if (ack.list != listId) return
+        writableDatabase.execSQL(
+            "UPDATE subscriptions SET delivered = MAX(delivered, ?) WHERE app = ?",
+            arrayOf<Any>(ack.number, app),
+        )
+    }
+
+    /** Allowed watchapps that want entries. */
+    fun subscribers(): List<String> = readableDatabase.rawQuery(
+        "SELECT s.app FROM subscriptions s JOIN apps a ON a.uuid = s.app WHERE a.state = 'ALLOWED'",
+        null,
+    ).use { c -> c.mapAll { getString(0) } }
+
+    /**
+     * The next entries for [app]: from allowed sources other than [app] itself, of the wanted
+     * types and not older than [Feed.MAX_AGE_SEC]. Empty if [app] is not allowed.
+     */
+    fun undelivered(app: String, nowSec: Long, limit: Int = Feed.BATCH): List<FeedItem> {
+        val types = readableDatabase.rawQuery(
+            """SELECT s.types, s.delivered FROM subscriptions s JOIN apps a ON a.uuid = s.app
+               WHERE s.app = ? AND a.state = 'ALLOWED'""",
+            arrayOf(app),
+        ).use { if (it.moveToFirst()) it.getString(0) to it.getLong(1) else null } ?: return emptyList()
+        val (typeList, delivered) = types
+        if (typeList.isEmpty()) return emptyList()
+        return readableDatabase.rawQuery(
+            """SELECT f.* FROM feed f JOIN apps a ON a.uuid = f.app
+               WHERE f.number > ? AND f.app != ? AND a.state = 'ALLOWED' AND f.type IN ($typeList)
+               AND f.end_sec >= ? ORDER BY f.number LIMIT $limit""",
+            arrayOf(delivered.toString(), app, (nowSec - Feed.MAX_AGE_SEC).toString()),
+        ).use { c ->
+            c.mapAll {
+                fun col(name: String) = getColumnIndexOrThrow(name)
+                FeedItem(
+                    number = getLong(col("number")),
+                    source = getString(col("app")),
+                    typeCode = getInt(col("type")),
+                    subtract = getInt(col("subtract")) != 0,
+                    automatic = getInt(col("automatic")) != 0,
+                    endSec = getLong(col("end_sec")),
+                    durationSec = getLong(col("duration_sec")),
+                    value1 = getInt(col("value1")),
+                    value2 = getInt(col("value2")),
+                )
+            }
+        }
+    }
+
+    /** The list only needs to cover what a watchapp could still use. */
+    fun trimFeed(nowSec: Long) {
+        writableDatabase.execSQL(
+            "DELETE FROM feed WHERE end_sec < ?",
+            arrayOf<Any>(nowSec - Feed.MAX_AGE_SEC - 24 * 3600),
+        )
+    }
 
     override fun update(entry: Entry) {
         writableDatabase.update("entries", entry.toValues(), "id = ?", arrayOf(entry.id))

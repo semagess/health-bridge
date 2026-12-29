@@ -8,6 +8,7 @@ Health Bridge schreibt Gesundheitsdaten von deinen Pebble-Watchapps und deinen A
 <b>So funktioniert es</b>
 • Pebble-Watchapps senden Einträge über die Pebble-App. Einträge ohne Handy in der Nähe bleiben auf der Uhr und kommen später mit ihrer ursprünglichen Uhrzeit an.
 • Automationen senden einen einfachen Broadcast-Intent mit einem Schlüssel, den du in der App erstellst.
+• Watchapps können auch Einträge deiner anderen Quellen anzeigen: AquaCave zählt ein Getränk mit, das du mit Home Assistant eingetragen hast.
 • Health Bridge schreibt jeden Eintrag in Health Connect. Doppelte Zustellungen werden erkannt, und eine zurückgenommene Menge verkleinert oder entfernt den Eintrag.
 
 <b>Unterstützte Daten</b>

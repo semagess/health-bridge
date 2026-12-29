@@ -3,6 +3,7 @@ package de.gessm.healthbridge
 import android.util.Log
 import de.gessm.healthbridge.core.AppState
 import de.gessm.healthbridge.core.BridgeEngine
+import de.gessm.healthbridge.core.Feed
 import de.gessm.healthbridge.core.Protocol
 import de.gessm.healthbridge.data.BridgeDb
 import de.gessm.healthbridge.health.SyncWorker
@@ -50,10 +51,30 @@ class WatchListenerService : BasePebbleListenerService() {
         data: PebbleDictionary,
         watch: WatchIdentifier,
     ): ReceiveResult {
-        // Messages without our key belong to the PebbleKit JS part of the watchapp. A NACK would
+        // Messages without our keys belong to the PebbleKit JS part of the watchapp. A NACK would
         // reach the watch as a failed send, so they are acknowledged.
-        val item = data[Protocol.TAG.toUInt()] as? PebbleDictionaryItem.Bytes ?: return ReceiveResult.Ack
-        return ingest(watchappUUID, watch, item.value)
+        fun bytes(key: Long) = (data[key.toUInt()] as? PebbleDictionaryItem.Bytes)?.value
+        bytes(Feed.KEY_ACK)?.let { Feed.parseAck(it) }?.let { ack ->
+            val db = BridgeDb.get(this)
+            db.acknowledge(watchappUUID.toString(), ack)
+            coroutineScope.launch { Forwarder.deliver(this@WatchListenerService, watchappUUID.toString(), listOf(watch), false) }
+        }
+        bytes(Feed.KEY_SUBSCRIBE)?.let { Feed.parseSubscription(it) }?.let { types -> subscribe(watchappUUID, watch, types) }
+        return bytes(Protocol.TAG)?.let { ingest(watchappUUID, watch, it) } ?: ReceiveResult.Ack
+    }
+
+    /** A watchapp that opens asks for entries of other sources. It needs the user's approval. */
+    private fun subscribe(app: UUID, watch: WatchIdentifier, types: Set<Int>) {
+        val db = BridgeDb.get(this)
+        val state = db.touchApp(app.toString())
+        db.subscribe(app.toString(), types)
+        coroutineScope.launch {
+            Forwarder.deliver(this@WatchListenerService, app.toString(), listOf(watch), answerEmpty = true)
+            if (db.appName(app.toString()) == null) lookUpName(app, watch)?.let { db.setAppName(app.toString(), it) }
+            if (state == AppState.WAITING) {
+                Notifications.askForApproval(this@WatchListenerService, app.toString(), db.appName(app.toString()))
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -74,7 +95,10 @@ class WatchListenerService : BasePebbleListenerService() {
     }
 
     private suspend fun afterIngest(app: UUID, watch: WatchIdentifier, result: BridgeEngine.Result) {
-        if (result.appState == AppState.ALLOWED) SyncWorker.enqueue(this)
+        if (result.appState == AppState.ALLOWED) {
+            SyncWorker.enqueue(this)
+            if (result.stored > 0) Forwarder.offerToAll(this)
+        }
         val db = BridgeDb.get(this)
         if (db.appName(app.toString()) == null) {
             lookUpName(app, watch)?.let { db.setAppName(app.toString(), it) }

@@ -88,6 +88,70 @@ class EndToEndTest {
         waitFor("removed") { amounts().isEmpty() }
     }
 
+    /** What the simulated Pebble app received from the bridge, one message per line. */
+    private fun received(): List<String> =
+        shell("run-as de.gessm.healthbridge.simulator cat files/received.txt").lines()
+            .filter { it.startsWith(app) }.map { it.substringAfter(' ') }
+
+    private fun hex(vararg ints: Int) = ByteBuffer.allocate(ints.size * 4).order(ByteOrder.LITTLE_ENDIAN)
+        .apply { ints.forEach { putInt(it) } }.array().joinToString("") { "%02x".format(it) }
+
+    /** Values (ml) and numbers of the items in one received message. */
+    private fun items(message: String): List<Pair<Int, Int>> {
+        val b = ByteBuffer.wrap(message.chunked(2).map { it.toInt(16).toByte() }.toByteArray())
+            .order(ByteOrder.LITTLE_ENDIAN)
+        b.int
+        return buildList {
+            while (b.remaining() >= 24) {
+                b.position(b.position() + 12)
+                val value = b.int
+                b.int
+                val number = (b.short.toInt() and 0xFFFF) or ((b.short.toInt() and 0xFFFF) shl 16)
+                add(value to number)
+            }
+        }
+    }
+
+    /** A watchapp asks for drinks of other sources: it gets Tasker's, but never its own. */
+    @Test
+    fun watchappsReceiveOtherSources() = runBlocking {
+        shell("pm grant ${context.packageName} android.permission.health.WRITE_HYDRATION")
+        shell("run-as de.gessm.healthbridge.simulator rm -f files/received.txt")
+        db.touchApp(app)
+        db.setAppState(app, AppState.ALLOWED)
+        val key = db.createAutomation("Home Assistant")
+        fun broadcast(value: Int) = shell(
+            "am broadcast -a de.gessm.healthbridge.ADD -p ${context.packageName} " +
+                "--es key $key --es type hydration --es value $value",
+        )
+        fun subscribe() = shell(
+            "am start -W -f 0x18000000 -n de.gessm.healthbridge.simulator/.SendActivity " +
+                "--es data 01010002000a00 --ez message true --es key 48425253",
+        )
+
+        subscribe() // hydration, caffeine, weight: answered right away
+        waitFor("answer to the subscription") { received().isNotEmpty() }
+        val list = received().last().take(8)
+
+        broadcast(123) // arrives without asking, the watchapp is "open"
+        waitFor("entry passed on") { received().any { m -> items(m).any { it.first == 123 } } }
+        send(item(0, 77), message = true) // the watchapp's own entry does not come back
+        broadcast(124)
+        waitFor("second entry") { received().any { m -> items(m).any { it.first == 124 } } }
+        assertTrue(received().flatMap(::items).none { it.first == 77 })
+
+        val last = received().flatMap(::items).maxOf { it.second }
+        shell(
+            "am start -W -f 0x18000000 -n de.gessm.healthbridge.simulator/.SendActivity " +
+                "--es data $list${hex(last)} --ez message true --es key 48425241",
+        )
+        delay(2_000)
+        val before = received().size
+        subscribe() // everything was acknowledged: an empty answer
+        waitFor("empty answer") { received().size > before }
+        assertEquals(emptyList<Pair<Int, Int>>(), items(received().last()))
+    }
+
     /** Broadcast from the shell, like Tasker does. */
     @Test
     fun automationsNeedTheirKey() = runBlocking {

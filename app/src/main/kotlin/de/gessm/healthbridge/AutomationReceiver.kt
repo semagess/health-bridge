@@ -9,6 +9,8 @@ import de.gessm.healthbridge.core.Automation
 import de.gessm.healthbridge.core.BridgeEngine
 import de.gessm.healthbridge.data.BridgeDb
 import de.gessm.healthbridge.health.SyncWorker
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import java.security.SecureRandom
 import kotlin.concurrent.thread
 
@@ -44,7 +46,11 @@ class AutomationReceiver : BroadcastReceiver() {
         }
         val item = Automation.toItem(extras, System.currentTimeMillis() / 1000, random.nextInt())
         val result = BridgeEngine(db).ingest(source, "automation", item)
-        if (result.appState == AppState.ALLOWED && result.stored > 0) SyncWorker.enqueue(context)
+        if (result.appState == AppState.ALLOWED && result.stored > 0) {
+            SyncWorker.enqueue(context)
+            // Still inside goAsync(): the system waits about 10 seconds for this.
+            runBlocking { withTimeoutOrNull(8_000) { Forwarder.offerToAll(context) } }
+        }
     }
 
     private companion object {

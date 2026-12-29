@@ -2,4 +2,5 @@ Erste Version bei Google Play.
 
 • Einträge von Pebble-Watchapps wie AquaCave
 • Einträge von Automationen: Tasker, MacroDroid, Home Assistant
+• Watchapps können Einträge deiner anderen Quellen anzeigen
 • 8 Sprachen

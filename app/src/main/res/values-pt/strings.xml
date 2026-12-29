@@ -40,9 +40,9 @@
     <string name="test_app">Registos de teste</string>
     <string name="channel_approval">Novas apps do relógio</string>
     <string name="approval_title">Permitir que %1$s escreva dados de saúde?</string>
-    <string name="approval_text">Os registos são guardados até decidir.</string>
+    <string name="approval_text">As entradas ficam guardadas até você decidir. Watchapps permitidos também podem mostrar entradas das suas outras fontes.</string>
     <string name="privacy_title">Privacidade</string>
-    <string name="privacy_text">O Health Bridge recebe os registos das apps do seu Pebble e das automações que criar, e escreve-os no Health Connect.\n\nA app só escreve. Não lê dados do Health Connect.\n\nOs registos são guardados neste telemóvel. A app não tem permissão de acesso à Internet e não envia nada ao programador nem a mais ninguém. Outras apps, como o Google Health, só veem os dados se o permitir no Health Connect.\n\nDecide para cada origem se pode escrever. Ao desinstalar a app, os dados guardados por ela são apagados. Os registos que já estão no Health Connect ficam lá até os eliminar no Health Connect.</string>
+    <string name="privacy_text">O Health Bridge recebe os registos das apps do seu Pebble e das automações que criar, e escreve-os no Health Connect.\n\nA app só escreve. Não lê dados do Health Connect.\n\nOs registos são guardados neste telemóvel. A app não tem permissão de acesso à Internet e não envia nada ao programador nem a mais ninguém. Outras apps, como o Google Health, só veem os dados se o permitir no Health Connect.\n\nOs watchapps que você permitiu também podem receber, enquanto estão abertos, entradas das suas outras fontes. Por exemplo, um registro de água mostra as bebidas que você anotou com o Home Assistant. Os dados do próprio Health Connect nunca são repassados.\n\nDecide para cada origem se pode escrever. Ao desinstalar a app, os dados guardados por ela são apagados. Os registos que já estão no Health Connect ficam lá até os eliminar no Health Connect.</string>
     <string name="type_hydration">Água</string>
     <string name="type_caffeine">Cafeína</string>
     <string name="type_energy_intake">Energia ingerida</string>

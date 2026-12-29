@@ -40,9 +40,9 @@
     <string name="test_app">Voci di prova</string>
     <string name="channel_approval">Nuove app dell’orologio</string>
     <string name="approval_title">Consentire a %1$s di scrivere dati sulla salute?</string>
-    <string name="approval_text">Le voci vengono conservate finché non decidi.</string>
+    <string name="approval_text">Le voci vengono conservate finché non decidi. Le watchapp autorizzate possono mostrare anche le voci delle tue altre fonti.</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_text">Health Bridge raccoglie le voci delle app del tuo Pebble e delle automazioni che crei, e le scrive in Health Connect.\n\nL’app si limita a scrivere. Non legge dati da Health Connect.\n\nLe voci sono salvate su questo telefono. L’app non ha il permesso di accedere a Internet e non invia nulla allo sviluppatore né ad altri. Altre app, come Google Health, vedono i dati solo se lo consenti in Health Connect.\n\nDecidi tu, per ogni origine, se può scrivere. Disinstallando l’app si elimina la sua memoria. Le voci già presenti in Health Connect restano lì finché non le elimini in Health Connect.</string>
+    <string name="privacy_text">Health Bridge raccoglie le voci delle app del tuo Pebble e delle automazioni che crei, e le scrive in Health Connect.\n\nL’app si limita a scrivere. Non legge dati da Health Connect.\n\nLe voci sono salvate su questo telefono. L’app non ha il permesso di accedere a Internet e non invia nulla allo sviluppatore né ad altri. Altre app, come Google Health, vedono i dati solo se lo consenti in Health Connect.\n\nLe watchapp che hai autorizzato possono ricevere, mentre sono aperte, anche le voci delle tue altre fonti. Ad esempio un tracker dell\'acqua mostra le bevande registrate con Home Assistant. I dati di Health Connect non vengono mai trasmessi.\n\nDecidi tu, per ogni origine, se può scrivere. Disinstallando l’app si elimina la sua memoria. Le voci già presenti in Health Connect restano lì finché non le elimini in Health Connect.</string>
     <string name="type_hydration">Acqua</string>
     <string name="type_caffeine">Caffeina</string>
     <string name="type_energy_intake">Energia assunta</string>

@@ -60,3 +60,21 @@ bool health_bridge_log(const HealthBridgeEntry *entry);
 
 // Send waiting entries if the phone is connected. Optional, init and every new entry do it too.
 void health_bridge_flush(void);
+
+// --- Receiving entries from other sources (optional) ---------------------------------------
+// Entries that reach Health Bridge from other sources, such as Tasker, Home Assistant or other
+// watchapps, can be passed on to your watchapp while it is open. Your own entries never come back.
+//
+// subtract = true means the amount was taken back. entry->end is always set. Each entry arrives
+// once, even if the phone sends it again.
+typedef void (*HealthBridgeReceiver)(const HealthBridgeEntry *entry, bool subtract, void *context);
+
+// Call after health_bridge_init() and after app_message_open() with an inbox of at least
+// 300 bytes. seen_key is another persist key your app does not use. Up to 16 types.
+// The user has to allow your watchapp in Health Bridge first.
+void health_bridge_subscribe(const HealthBridgeType *types, uint8_t count, uint32_t seen_key,
+                             HealthBridgeReceiver receiver, void *context);
+
+// Call at the start of your AppMessage inbox handler. Returns true if the message was for
+// Health Bridge, then your handler can return.
+bool health_bridge_inbox(DictionaryIterator *iter);

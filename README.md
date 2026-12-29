@@ -11,6 +11,7 @@ Tasker, MacroDroid, Home Assistant ─┴→  Health Bridge  →  Health Connect
 - **For automations:** one broadcast intent with a key, a type and a value.
 - **Works offline:** entries made without a phone are kept on the watch and sent later with their original time.
 - **Corrections:** an amount can be taken back, and the record in Health Connect shrinks or disappears.
+- **Back to the watch:** a watchapp can show entries of your other sources, such as a drink logged with Home Assistant.
 - **No duplicates:** repeated deliveries are recognised.
 - **8 languages:** English, German, French, Spanish, Italian, Portuguese, Simplified and Traditional Chinese. Corrections from native speakers are welcome.
 - **Private:** the app has no internet permission, only writes, and every source needs your approval.
@@ -105,6 +106,33 @@ If people press a button several times for one drink, add the presses up and log
 No permission, message key or JavaScript is needed, and PebbleKit JS keeps working next to it. A watchapp can name only one companion that receives data, the first one in `apps` that is installed.
 
 Watchapps without C code can send the same data in an AppMessage. See [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+### Receive entries of other sources
+
+Your watchapp can also show what was logged elsewhere, for example drinks from Home Assistant. Health Bridge passes on entries that reached it from other allowed sources: automations and other watchapps. Your own entries never come back, and nothing is read from Health Connect.
+
+```c
+#define PERSIST_KEY_HB_SEEN 113   // another key your app does not use
+
+static void on_entry(const HealthBridgeEntry *e, bool subtract, void *context) {
+  if (e->type == HB_HYDRATION) drunk_today += subtract ? -e->value : e->value;  // check e->end for the day
+}
+
+static void inbox_received(DictionaryIterator *iter, void *context) {
+  if (health_bridge_inbox(iter)) return;
+  // your own messages
+}
+
+static void init(void) {
+  app_message_register_inbox_received(inbox_received);
+  app_message_open(512, 512);                    // inbox of at least 300 bytes
+  health_bridge_init(PERSIST_KEY_HEALTH_BRIDGE);
+  static const HealthBridgeType types[] = { HB_HYDRATION };
+  health_bridge_subscribe(types, 1, PERSIST_KEY_HB_SEEN, on_entry, NULL);
+}
+```
+
+Messages only reach a watchapp while it is open. It asks for new entries every time it opens, and entries that arrive while it is open come right away. Each entry arrives once. The user has to allow the watchapp in Health Bridge first, just like for writing.
 
 ## Supported types
 
