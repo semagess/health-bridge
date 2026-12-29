@@ -61,9 +61,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: health-bridge
-          path: |
-            health-bridge.apk
-            health-bridge-play.aab
+          path: health-bridge.apk
+      # The Google Play bundle is not attached to releases. Download it from the build run.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: health-bridge-play
+          path: health-bridge-play.aab
+          retention-days: 7
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -78,9 +82,9 @@ jobs:
       # The release exists already if the tag was made with "Draft a new release" on GitHub.
       - run: |
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" health-bridge.apk health-bridge-play.aab --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$GITHUB_REF_NAME" health-bridge.apk --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" health-bridge.apk health-bridge-play.aab --repo "$GITHUB_REPOSITORY" --generate-notes
+            gh release create "$GITHUB_REF_NAME" health-bridge.apk --repo "$GITHUB_REPOSITORY" --generate-notes
           fi
         env:
           GH_TOKEN: ${{ github.token }}

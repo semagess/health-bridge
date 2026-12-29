@@ -5,7 +5,7 @@ Alles, was die Play Console abfragt, mit fertigen Antworten. Die Store-Texte und
 ## 1. Vorbereitung
 
 - **Entwicklerkonto:** einmalig 25 USD. Neue *private* Konten (nach dem 13.11.2023 angelegt) müssen vor der Freigabe **einen geschlossenen Test mit mindestens 12 Testern über 14 Tage am Stück** machen. Interne und offene Tests zählen dafür nicht.
-- **App-Datei:** `health-bridge-play.aab` aus dem GitHub-Release (ab v2.0.0). Sie ist mit deinem Release-Schlüssel signiert und enthält keinen Ko-fi-Link.
+- **App-Datei:** `health-bridge-play.aab`. Sie hängt nicht am Release, sondern 7 Tage lang am Build-Lauf: Actions → Lauf der Veröffentlichung (Ereignis „release“) → unten unter Artifacts `health-bridge-play`. Herunterladen geht nur angemeldet. Sie ist mit deinem Release-Schlüssel signiert und enthält keinen Ko-fi-Link.
 - **App-Signatur:** In der Play Console bei *App-Signatur durch Google Play* die Option **„Eigenen Schlüssel verwenden“** wählen und deinen vorhandenen Release-Schlüssel hochladen (die Console zeigt dafür eine Anleitung mit dem PEPK-Tool). Dann haben die GitHub-APK und die Play-Version dieselbe Signatur und Nutzer können zwischen beiden wechseln, ohne neu zu installieren. Wählst du „von Google erstellen“, geht das nicht.
 - **Datenschutzerklärung (URL):** `https://github.com/semagess/health-bridge/blob/main/PRIVACY.md`.
 
@@ -73,4 +73,4 @@ Falls Google die Anzahl der Berechtigungen beanstandet, kann die Play-Version au
 
 ## 5. Spätere Versionen
 
-Für jede neue Version `versionCode` in `app/build.gradle.kts` erhöhen, auf GitHub veröffentlichen, die neue `health-bridge-play.aab` aus dem Release in die Play Console laden und `changelogs/<versionCode>.txt` anlegen.
+Für jede neue Version `versionCode` in `app/build.gradle.kts` erhöhen, auf GitHub veröffentlichen, die neue `health-bridge-play.aab` aus dem Build-Lauf (innerhalb von 7 Tagen) in die Play Console laden und `changelogs/<versionCode>.txt` anlegen.
