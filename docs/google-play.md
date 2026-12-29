@@ -69,7 +69,7 @@ Falls Google die Anzahl der Berechtigungen beanstandet, kann die Play-Version au
 1. **Interner Test** (optional, sofort): AAB hochladen, dich selbst als Tester eintragen, Installation aus Play prüfen.
 2. **Geschlossener Test:** gleiche AAB, Liste mit mindestens 12 Google-Konten, Testlink verschicken. Die Tester müssen 14 Tage am Stück angemeldet bleiben. In dieser Zeit möglichst keine neue Version hochladen.
 3. **Zugang zur Produktion beantragen:** Die Console fragt nach dem Test, wie getestet wurde und was sich geändert hat. Konkrete Antworten helfen, zum Beispiel: „Tester haben AquaCave-Getränke und Tasker-Einträge gesendet und in Google Health geprüft.“
-4. **Produktion:** Version hochladen, Versionshinweise aus `changelogs/3.txt`.
+4. **Produktion:** Version hochladen, Versionshinweise aus `changelogs/4.txt`.
 
 ## 5. Spätere Versionen
 
