@@ -7,7 +7,7 @@ adb logcat -c
 adb shell am instrument -w \
   de.gessm.healthbridge.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
 if ! grep -q '^OK (' result.txt; then
-  adb logcat -d | grep -E 'HealthBridge|PebbleKit|PebbleSimulator|AndroidRuntime|WM-|HealthConnect' | tail -150
+  adb logcat -d | grep -E 'HealthBridge|PebbleKit|PebbleSimulator|AndroidRuntime|WM-|HealthConnect|ActivityManager|ServiceConnection|bindService' | tail -150
   exit 1
 fi
 # The privacy text promises this.

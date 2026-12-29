@@ -33,7 +33,8 @@ object Forwarder {
         } catch (e: Exception) {
             Log.w(TAG, "Could not send entries to $app", e)
         } finally {
-            sender.close()
+            // PebbleKit 1.3.2 throws here if it never got connected.
+            runCatching { sender.close() }
         }
     }
 
