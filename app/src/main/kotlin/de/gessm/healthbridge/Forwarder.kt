@@ -24,7 +24,9 @@ object Forwarder {
         val items = db.undelivered(app, now())
         if (items.isEmpty() && !answerEmpty) return
         val data = mapOf(Feed.KEY_ENTRIES.toUInt() to PebbleDictionaryItem.Bytes(Feed.encode(db.listId, items)))
-        val sender = DefaultPebbleSender(context)
+        // The application context: a binding made with a service's context ends with that service,
+        // and the Pebble app ends WatchListenerService right after each call.
+        val sender = DefaultPebbleSender(context.applicationContext)
         try {
             val result = withTimeoutOrNull(10_000) { sender.sendDataToPebble(UUID.fromString(app), data, watches) }
             Log.d(TAG, "Sent ${items.size} entries to $app: $result")
